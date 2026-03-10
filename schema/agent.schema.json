@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent-collab://schemas/agent/1.0.0",
+  "title": "Agent",
+  "description": "Agent 身份与能力画像。调度器根据此画像分配任务，Skill 注册表根据此画像适配 Skill。",
+  "type": "object",
+  "required": ["agent_id", "agent_type", "device_id", "status", "capabilities", "schema_version"],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "agent_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "全局唯一 Agent ID"
+    },
+    "agent_type": {
+      "type": "string",
+      "enum": ["claude-code", "openclaw", "codex", "gemini", "custom"],
+      "description": "Agent 类型"
+    },
+    "name": {
+      "type": "string",
+      "description": "人类可读名称，如 'Claude Code - MacBook Pro'"
+    },
+    "device_id": {
+      "type": "string",
+      "description": "所在设备标识"
+    },
+    "device_info": {
+      "type": "object",
+      "properties": {
+        "hostname": { "type": "string" },
+        "platform": { "type": "string", "enum": ["darwin", "linux", "windows", "cloud"] },
+        "location": { "type": "string", "enum": ["local", "cloud"] }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["online", "offline", "busy", "error"],
+      "description": "当前状态"
+    },
+    "current_task_id": {
+      "type": ["string", "null"],
+      "format": "uuid",
+      "description": "当前正在执行的任务 ID"
+    },
+    "capabilities": {
+      "type": "object",
+      "description": "Agent 能力画像",
+      "properties": {
+        "languages": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "擅长的编程语言"
+        },
+        "domains": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "擅长的领域，如 'frontend', 'backend', 'devops', 'data'"
+        },
+        "max_context_tokens": {
+          "type": "number",
+          "description": "最大上下文窗口 token 数"
+        },
+        "supports_tools": {
+          "type": "boolean",
+          "description": "是否支持工具调用"
+        },
+        "supports_mcp": {
+          "type": "boolean",
+          "description": "是否支持 MCP 协议"
+        },
+        "concurrent_tasks": {
+          "type": "number",
+          "default": 1,
+          "description": "可并发处理的任务数"
+        }
+      }
+    },
+    "installed_skills": {
+      "type": "array",
+      "items": { "type": "string", "format": "uuid" },
+      "description": "已安装的 Skill ID 列表"
+    },
+    "preferences": {
+      "type": "object",
+      "description": "Agent 特定偏好配置",
+      "additionalProperties": true
+    },
+    "stats": {
+      "type": "object",
+      "description": "运行统计",
+      "properties": {
+        "tasks_completed": { "type": "number" },
+        "total_tokens_used": { "type": "number" },
+        "avg_task_duration_minutes": { "type": "number" },
+        "last_active_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

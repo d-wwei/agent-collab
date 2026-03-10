@@ -1,0 +1,28 @@
+{
+  "name": "agent-collab",
+  "version": "1.0.0",
+  "description": "Distributed AI Agent collaboration system",
+  "type": "module",
+  "workspaces": [
+    "schema",
+    "task-tracker",
+    "memory-store",
+    "skill-registry",
+    "context-compress",
+    "scheduler"
+  ],
+  "bin": {
+    "agent-collab": "./src/cli.ts"
+  },
+  "scripts": {
+    "test": "bun test --recursive",
+    "test:unit": "bun test schema/tests task-tracker/tests memory-store/tests skill-registry/tests context-compress/tests scheduler/tests",
+    "test:integration": "bun test tests/integration/",
+    "cli": "bun run src/cli.ts",
+    "link": "bun link"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.7.3"
+  }
+}

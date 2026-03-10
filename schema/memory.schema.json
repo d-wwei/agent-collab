@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent-collab://schemas/memory/1.0.0",
+  "title": "Memory",
+  "description": "长期记忆条目。跨 Agent、跨设备共享的知识单元。",
+  "type": "object",
+  "required": ["memory_id", "type", "content", "scope", "created_at", "schema_version"],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "memory_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "全局唯一记忆 ID"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["fact", "decision", "preference", "pattern", "solution", "lesson_learned"],
+      "description": "记忆类型"
+    },
+    "content": {
+      "type": "string",
+      "description": "记忆内容，结构化文本"
+    },
+    "scope": {
+      "type": "string",
+      "enum": ["global", "project", "agent"],
+      "description": "作用域：global 全局可见，project 项目内可见，agent 仅特定 Agent 可见"
+    },
+    "project": {
+      "type": ["string", "null"],
+      "description": "scope=project 时必填，所属项目"
+    },
+    "agent_id": {
+      "type": ["string", "null"],
+      "format": "uuid",
+      "description": "scope=agent 时必填，所属 Agent"
+    },
+    "source": {
+      "type": "object",
+      "description": "记忆来源，用于溯源",
+      "properties": {
+        "agent_id": { "type": "string", "format": "uuid" },
+        "task_id": { "type": ["string", "null"], "format": "uuid" },
+        "context_id": { "type": ["string", "null"], "format": "uuid" },
+        "created_by": { "type": "string", "enum": ["agent", "human"] }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "检索标签"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "置信度，0-1，agent 自评或人工校准"
+    },
+    "related_memories": {
+      "type": "array",
+      "items": { "type": "string", "format": "uuid" },
+      "description": "关联记忆 ID"
+    },
+    "access_count": {
+      "type": "number",
+      "default": 0,
+      "description": "被读取次数，用于淘汰策略"
+    },
+    "last_accessed_at": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "过期时间，null 表示永不过期"
+    }
+  }
+}

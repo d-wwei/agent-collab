@@ -1,0 +1,2 @@
+[console_scripts]
+task = task_tracker.cli:app

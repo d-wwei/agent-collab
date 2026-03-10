@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "agent_id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+  "agent_type": "claude-code",
+  "name": "Claude Code - MacBook Pro M3",
+  "device_id": "macbook-pro-m3",
+  "device_info": {
+    "hostname": "Eli-MacBook-Pro.local",
+    "platform": "darwin",
+    "location": "local"
+  },
+  "status": "busy",
+  "current_task_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "capabilities": {
+    "languages": ["typescript", "python", "go", "bash"],
+    "domains": ["backend", "frontend", "devops", "data"],
+    "max_context_tokens": 200000,
+    "supports_tools": true,
+    "supports_mcp": true,
+    "concurrent_tasks": 1
+  },
+  "installed_skills": [
+    "f6a7b8c9-d0e1-2345-fab1-456789012345",
+    "a7b8c9d0-e1f2-3456-abc2-567890123456"
+  ],
+  "preferences": {
+    "default_language": "zh-CN",
+    "auto_commit": false,
+    "verbose_logging": false
+  },
+  "stats": {
+    "tasks_completed": 42,
+    "total_tokens_used": 1850000,
+    "avg_task_duration_minutes": 28,
+    "last_active_at": "2026-03-10T10:30:00.000Z"
+  },
+  "created_at": "2026-03-01T09:00:00.000Z",
+  "updated_at": "2026-03-10T10:30:00.000Z"
+}

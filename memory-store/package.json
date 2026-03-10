@@ -1,0 +1,24 @@
+{
+  "name": "@agent-collab/memory-store",
+  "version": "1.0.0",
+  "description": "Distributed AI Agent cross-session memory store",
+  "type": "module",
+  "main": "./src/index.ts",
+  "module": "./src/index.ts",
+  "bin": {
+    "memory": "./src/cli.ts"
+  },
+  "scripts": {
+    "test": "bun test",
+    "cli": "bun run src/cli.ts"
+  },
+  "dependencies": {
+    "@agent-collab/schema": "workspace:*",
+    "commander": "^12.0.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "@types/uuid": "^9.0.0",
+    "bun-types": "latest"
+  }
+}

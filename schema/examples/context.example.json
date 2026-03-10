@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0.0",
+  "id": "e5f6a7b8-c9d0-1234-efab-345678901234",
+  "type": "task_handoff",
+  "task_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "project": "web-app",
+  "source": {
+    "agent_id": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+    "agent_type": "claude-code",
+    "device_id": "macbook-pro-m3",
+    "session_id": "sess-20260310-001"
+  },
+  "summary": "完成了登录接口后端实现（JWT + bcrypt），数据库 schema 已迁移。前端登录页面 src/pages/login.tsx 还未开始，需要对接 /api/auth/login 接口。",
+  "key_decisions": [
+    {
+      "decision": "使用 JWT 而非 Session-based 认证",
+      "reasoning": "需要支持移动端和多设备并发，JWT 无状态更适合",
+      "alternatives_considered": ["Session + Redis", "OAuth2 only"]
+    },
+    {
+      "decision": "bcrypt 成本因子设为 12",
+      "reasoning": "在安全性和性能之间取平衡，服务器端约 200ms/hash 可接受",
+      "alternatives_considered": ["argon2id（依赖较重）", "成本因子 10（偏弱）"]
+    }
+  ],
+  "files_involved": [
+    {
+      "path": "src/auth/handler.ts",
+      "role": "登录接口实现",
+      "changes": "新增 POST /api/auth/login 端点，含 JWT 生成逻辑"
+    },
+    {
+      "path": "src/auth/models.ts",
+      "role": "用户数据模型",
+      "changes": "新增 User interface 和 findByEmail 查询方法"
+    },
+    {
+      "path": "src/pages/login.tsx",
+      "role": "前端登录页面",
+      "changes": "尚未创建，下一步需要实现"
+    }
+  ],
+  "code_changes": {
+    "summary": "后端认证模块完成，共新增 3 个文件，修改 1 个配置文件",
+    "files_added": ["src/auth/handler.ts", "src/auth/models.ts", "src/auth/jwt.ts"],
+    "files_modified": ["src/app.ts"],
+    "files_deleted": []
+  },
+  "open_questions": [
+    "前端登录后的跳转路由是 /dashboard 还是 /home？需确认产品需求",
+    "JWT 过期时间设多长？目前暂定 7 天"
+  ],
+  "blockers": [],
+  "next_steps": [
+    "实现 src/pages/login.tsx 登录表单",
+    "对接后端 /api/auth/login 接口",
+    "写 E2E 测试覆盖登录流程"
+  ],
+  "metadata": {
+    "original_token_count": 12400,
+    "compressed_token_count": 380,
+    "compression_method": "rule-based-extraction",
+    "quality_score": 0.88
+  },
+  "created_at": "2026-03-10T10:30:00.000Z",
+  "expires_at": null
+}

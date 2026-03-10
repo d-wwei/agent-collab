@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+bun.lock
+
+# Assistant memory (private)
+.assistant/
+
+# Business documents (private)
+BUSINESS-PLAN.md
+*business-plan*
+*商业计划书*
+
+# Build output
+dist/
+
+# Temp / OS
+.DS_Store
+*.log

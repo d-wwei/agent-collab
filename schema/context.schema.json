@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent-collab://schemas/context/1.0.0",
+  "title": "Context",
+  "description": "压缩后的上下文快照，用于 Agent 间接力传递。设计目标：让接手的 Agent 用最少 token 获取足够信息。",
+  "type": "object",
+  "required": ["id", "type", "summary", "source", "created_at", "schema_version"],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "全局唯一上下文 ID"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "task_handoff",
+        "session_summary",
+        "decision_record",
+        "code_review",
+        "investigation",
+        "architecture"
+      ],
+      "description": "上下文类型，决定内容结构的侧重点"
+    },
+    "task_id": {
+      "type": ["string", "null"],
+      "format": "uuid",
+      "description": "关联的任务 ID"
+    },
+    "project": {
+      "type": "string",
+      "description": "所属项目"
+    },
+    "source": {
+      "type": "object",
+      "description": "上下文来源",
+      "required": ["agent_id"],
+      "properties": {
+        "agent_id": { "type": "string", "format": "uuid" },
+        "agent_type": { "type": "string" },
+        "device_id": { "type": "string" },
+        "session_id": { "type": "string" }
+      }
+    },
+    "summary": {
+      "type": "string",
+      "description": "核心摘要，控制在 500 token 以内。接手 Agent 读这一段就能了解大局。"
+    },
+    "key_decisions": {
+      "type": "array",
+      "description": "已做出的关键决策及理由",
+      "items": {
+        "type": "object",
+        "required": ["decision", "reasoning"],
+        "properties": {
+          "decision": { "type": "string" },
+          "reasoning": { "type": "string" },
+          "alternatives_considered": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "files_involved": {
+      "type": "array",
+      "description": "涉及的文件及作用说明",
+      "items": {
+        "type": "object",
+        "required": ["path"],
+        "properties": {
+          "path": { "type": "string" },
+          "role": { "type": "string", "description": "该文件在当前上下文中的作用" },
+          "changes": { "type": "string", "description": "做了什么修改（如适用）" }
+        }
+      }
+    },
+    "code_changes": {
+      "type": "object",
+      "description": "代码变更摘要",
+      "properties": {
+        "summary": { "type": "string" },
+        "files_added": { "type": "array", "items": { "type": "string" } },
+        "files_modified": { "type": "array", "items": { "type": "string" } },
+        "files_deleted": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "未解决的问题，接手 Agent 需要关注"
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": { "type": "string" },
+          "severity": { "type": "string", "enum": ["critical", "major", "minor"] }
+        }
+      },
+      "description": "当前阻塞项"
+    },
+    "next_steps": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "建议的后续步骤"
+    },
+    "related_context_ids": {
+      "type": "array",
+      "items": { "type": "string", "format": "uuid" },
+      "description": "关联的其他上下文 ID"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "压缩元数据",
+      "properties": {
+        "original_token_count": { "type": "number" },
+        "compressed_token_count": { "type": "number" },
+        "compression_method": { "type": "string" },
+        "quality_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "压缩质量自评分"
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "过期时间，过期后可清理"
+    }
+  }
+}

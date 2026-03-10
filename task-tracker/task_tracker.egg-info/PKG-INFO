@@ -1,0 +1,10 @@
+Metadata-Version: 2.4
+Name: task-tracker
+Version: 1.0.0
+Summary: Task tracking module for the AI Agent collaboration system
+Requires-Python: >=3.10
+Requires-Dist: typer>=0.9.0
+Requires-Dist: rich>=13.0.0
+Provides-Extra: dev
+Requires-Dist: pytest>=7.0; extra == "dev"
+Requires-Dist: pytest-tmp-files>=0.0.2; extra == "dev"

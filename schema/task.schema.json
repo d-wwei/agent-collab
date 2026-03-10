@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent-collab://schemas/task/1.0.0",
+  "title": "Task",
+  "description": "任务定义，是整个协作系统的核心实体。支持层级关系、依赖链和跨 Agent 接力。",
+  "type": "object",
+  "required": ["id", "title", "status", "priority", "created_at", "updated_at", "schema_version"],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "全局唯一任务 ID (UUID v4)"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "简短任务标题"
+    },
+    "description": {
+      "type": "string",
+      "description": "详细任务描述，支持 Markdown"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "in_progress", "completed", "blocked", "cancelled", "paused"],
+      "description": "任务状态"
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["P0", "P1", "P2", "P3"],
+      "description": "优先级，P0 最高"
+    },
+    "project": {
+      "type": "string",
+      "description": "所属项目名称"
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "自由标签，用于检索和分类"
+    },
+    "assignee": {
+      "type": "object",
+      "description": "当前负责的 Agent",
+      "properties": {
+        "agent_id": { "type": "string", "format": "uuid" },
+        "agent_type": { "type": "string" },
+        "device_id": { "type": "string" }
+      },
+      "required": ["agent_id"]
+    },
+    "creator": {
+      "type": "object",
+      "description": "任务创建者（可以是人或 Agent）",
+      "properties": {
+        "type": { "type": "string", "enum": ["human", "agent"] },
+        "id": { "type": "string" },
+        "name": { "type": "string" }
+      },
+      "required": ["type"]
+    },
+    "parent_id": {
+      "type": ["string", "null"],
+      "format": "uuid",
+      "description": "父任务 ID，用于构建任务层级"
+    },
+    "subtask_ids": {
+      "type": "array",
+      "items": { "type": "string", "format": "uuid" },
+      "description": "子任务 ID 列表"
+    },
+    "dependencies": {
+      "type": "array",
+      "items": { "type": "string", "format": "uuid" },
+      "description": "前置依赖任务 ID 列表，这些任务完成后本任务才可开始"
+    },
+    "context_refs": {
+      "type": "array",
+      "items": { "type": "string", "format": "uuid" },
+      "description": "关联的上下文 ID 列表，Agent 接力时需要读取"
+    },
+    "history": {
+      "type": "array",
+      "description": "状态变更历史，追踪任务完整生命周期",
+      "items": {
+        "type": "object",
+        "required": ["timestamp", "from_status", "to_status"],
+        "properties": {
+          "timestamp": { "type": "string", "format": "date-time" },
+          "from_status": { "type": "string" },
+          "to_status": { "type": "string" },
+          "agent_id": { "type": "string", "format": "uuid" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "description": "任务完成后的结果摘要",
+      "properties": {
+        "summary": { "type": "string" },
+        "output_refs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "产出物引用（文件路径、URL 等）"
+        },
+        "context_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "完成时生成的上下文快照 ID"
+        }
+      }
+    },
+    "effort": {
+      "type": "object",
+      "description": "工作量追踪",
+      "properties": {
+        "estimated_minutes": { "type": "number" },
+        "actual_minutes": { "type": "number" },
+        "tokens_used": { "type": "number" }
+      }
+    },
+    "due_date": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "截止时间"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

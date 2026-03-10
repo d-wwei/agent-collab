@@ -1,0 +1,24 @@
+{
+  "name": "@agent-collab/task-tracker",
+  "version": "1.0.0",
+  "description": "Task tracker for distributed AI Agent collaboration",
+  "module": "src/index.ts",
+  "type": "module",
+  "bin": {
+    "task": "./src/cli.ts"
+  },
+  "scripts": {
+    "test": "bun test",
+    "cli": "bun run src/cli.ts"
+  },
+  "dependencies": {
+    "@agent-collab/schema": "workspace:*",
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5.0.0"
+  }
+}
