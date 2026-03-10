@@ -16,3 +16,8 @@ dist/
 # Temp / OS
 .DS_Store
 *.log
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
